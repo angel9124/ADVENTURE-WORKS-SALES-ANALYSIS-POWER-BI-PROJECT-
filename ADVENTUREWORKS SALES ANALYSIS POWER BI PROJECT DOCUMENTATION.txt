@@ -1,0 +1,163 @@
+ADVENTUREWORKS SALES ANALYSIS
+POWER BI PROJECT DOCUMENTATION
+
+1. PROJECT OVERVIEW
+
+This project focuses on analyzing AdventureWorks business data using Microsoft Power BI. The objective is to understand overall sales performance, profitability, product performance, customer trends, regional sales, and operational efficiency through interactive dashboards.
+
+The dashboard helps transform raw business data into meaningful insights that can support data-driven decision-making.
+
+2. TOOLS AND TECHNOLOGIES USED
+
+* Microsoft Power BI Desktop
+* Power Query for data cleaning and transformation
+* DAX (Data Analysis Expressions) for calculations and measures
+* Data modelling and table relationships
+* Data visualization and interactive reporting
+
+3. DATASET OVERVIEW
+
+The project uses AdventureWorks business data, including tables related to:
+
+* Sales Data
+* Sales Order Data
+* Sales Territory
+* Product
+* Customer
+* Reseller
+* Date
+
+Data preparation included checking data types, converting date fields, reviewing missing or invalid values, and establishing relationships between relevant tables.
+
+4. DASHBOARD OVERVIEW
+
+The report consists of three dashboard pages.
+
+PAGE 1: SALES PERFORMANCE OVERVIEW
+
+This page provides a high-level overview of business performance through key performance indicators and visualizations.
+
+Key metrics include:
+
+* Total Sales
+* Total Profit
+* Total Orders
+* Profit Margin
+* Product Cost
+
+The page helps understand overall business performance and provides a quick summary of important sales metrics.
+
+PAGE 2: PRODUCT AND CUSTOMER ANALYSIS
+
+This page focuses on product-level and customer-related performance.
+
+It helps analyze:
+
+* Product category performance
+* Sales distribution across products
+* Customer purchasing trends
+* Product contribution to overall sales
+* Key business segments
+
+The objective is to identify strong-performing products and understand customer-related sales patterns.
+
+PAGE 3: REGIONAL AND OPERATIONAL PERFORMANCE
+
+This page focuses on geographical sales performance, sales channels, and operational efficiency.
+
+Key visualizations include:
+
+* Sales by Country
+* Monthly Order Trends
+* Sales by Vendor
+* Sales vs Profit by Region
+* Retail vs Reseller Sales by Region
+
+Key performance indicators:
+
+* Total Retail Sales
+* Total Reseller Sales
+* Average Delivery Days
+
+5. KEY PERFORMANCE INDICATORS
+
+The dashboard highlights the following approximate business metrics:
+
+* Total Orders: 31K
+* Total Sales: $110 Million
+* Total Profit: $12.55 Million
+* Profit Margin: Approximately 11%
+* Product Cost: Approximately $97 Million
+
+These figures provide an overview of the company’s sales and profitability.
+
+6. DAX MEASURES USED
+
+TOTAL SALES
+
+Total Sales = SUM(‘Sales Data’[Sales Amount])
+
+AVERAGE DELIVERY DAYS
+
+Average Delivery Days =
+AVERAGEX(
+‘Sales Data’,
+DATEDIFF(
+‘Sales Data’[Order Date],
+‘Sales Data’[Ship Date],
+DAY
+)
+)
+
+TOTAL RESELLER SALES
+
+Total Reseller Sales =
+CALCULATE(
+SUM(‘Sales Data’[Sales Amount]),
+‘Sales Order Data’[Channel] = “Reseller”
+)
+
+TOTAL RETAIL SALES
+
+Total Retail Sales =
+CALCULATE(
+SUM(‘Sales Data’[Sales Amount]),
+‘Sales Order Data’[Channel] = “Internet”
+)
+
+MONTHLY ORDER TRENDS
+
+A calculated column was created to group orders by month:
+
+Order Month =
+FORMAT(‘Sales Data’[Order Date], “MMM YYYY”)
+
+7. DATA MODELLING AND TRANSFORMATIONS
+
+The project involved:
+
+* Reviewing and preparing multiple data tables.
+* Converting date columns into appropriate date data types.
+* Creating relationships between relevant tables using key columns.
+* Using DAX measures for business calculations.
+* Applying filters and fields to create interactive visualizations.
+
+8. PROJECT OBJECTIVES AND LEARNINGS
+
+Through this project, I gained practical experience in:
+
+* Importing and preparing business datasets.
+* Cleaning and transforming data using Power Query.
+* Creating relationships between tables.
+* Writing DAX measures and calculated columns.
+* Designing interactive dashboards.
+* Using KPIs, charts, and slicers to communicate business performance.
+* Analyzing sales, profitability, product performance, and regional trends.
+
+9. CONCLUSION
+
+The AdventureWorks Power BI project demonstrates the use of business intelligence techniques to analyze sales and operational data.
+
+The three-page interactive report provides an overview of business performance, product and customer trends, and regional and operational metrics.
+
+The project showcases practical skills in data preparation, data modelling, DAX calculations, and dashboard development using Microsoft Power BI.
